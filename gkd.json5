@@ -1,0 +1,59 @@
+// 我的 GKD 订阅：番茄免费小说 阅读页广告
+// 规则整理自 GKD 社区公开订阅，未在具体设备上实测；番茄 App 更新后可能需要调整。
+// 修改规则后，把下面的 version 加 1 再重新上传，GKD 下拉刷新订阅页即可更新。
+{
+  // 订阅 id：请换成你自己的大随机数，避免和别人的订阅冲突
+  id: 1796413275,
+  name: '我的番茄去广告订阅',
+  version: 1,
+  author: 'me',
+  supportUri: 'https://github.com/gkd-kit/subscription-template',
+  apps: [
+    {
+      id: 'com.dragon.read',
+      name: '番茄免费小说',
+      groups: [
+        {
+          key: 0,
+          name: '局部广告-阅读页面广告',
+          desc: '自动点掉阅读页面中的卡片广告、底部横幅广告的关闭按钮',
+          activityIds: [
+            'com.dragon.read.ad.banner.ui',
+            'com.dragon.read.reader.ui.ReaderActivity',
+            'com.dragon.read.reader.ReaderActivity',
+          ],
+          rules: [
+            {
+              key: 0,
+              fastQuery: true,
+              matches:
+                '[id="com.dragon.read:id/layout_banner_ad_bg"] > [id="com.dragon.read:id/close_button"]',
+            },
+            {
+              key: 1,
+              matches: '@[clickable=true] TextView[text="关闭此条广告"]',
+            },
+            {
+              key: 2,
+              matches: '@ImageView - LinearLayout TextView[text="广告"]',
+            },
+          ],
+        },
+        {
+          key: 1,
+          name: '全屏广告-阅读页面广告弹窗',
+          desc: '关闭阅读页面弹出的带“广告”标识的弹窗',
+          fastQuery: true,
+          activityIds: ['com.dragon.read.reader.ui.ReaderActivity'],
+          rules: [
+            {
+              key: 0,
+              matches:
+                'TextView[text="广告"] +2 Button[id="com.dragon.read:id/close"]',
+            },
+          ],
+        },
+      ],
+    },
+  ],
+}
