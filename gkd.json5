@@ -5,7 +5,7 @@
   // 订阅 id：请换成你自己的大随机数，避免和别人的订阅冲突
   id: 1796413275,
   name: '我的番茄去广告订阅',
-  version: 1,
+  version: 3,
   author: 'me',
   supportUri: 'https://github.com/gkd-kit/subscription-template',
   apps: [
@@ -50,6 +50,52 @@
               key: 0,
               matches:
                 'TextView[text="广告"] +2 Button[id="com.dragon.read:id/close"]',
+            },
+          ],
+        },
+        {
+          key: 2,
+          name: '全屏广告-阅读页面视频广告',
+          desc: '关闭阅读时弹出的全屏视频广告（点左上角“关闭广告并退出”）',
+          activityIds: ['com.dragon.read.reader.ui.ReaderActivity'],
+          actionCd: 3000,
+          rules: [
+            {
+              key: 0,
+              // 根据 7.5.1.32 版本的界面快照编写：界面 id 已被混淆，所以用文字“继续阅读下一页”定位，再按位置和大小找关闭按钮
+              action: 'clickCenter',
+              matches:
+                'TextView[text="继续阅读下一页"] <5 FrameLayout > ViewGroup >3 @ViewGroup[childCount=0][left<150][top>100][top<300][width>250][width<450][height<120]',
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'com.phoenix.read',
+      name: '红果免费短剧',
+      groups: [
+        {
+          key: 0,
+          name: '功能类-[上滑]继续看短剧',
+          desc: '集间广告读秒结束、出现“上滑继续观看短剧”提示后，自动上滑进入下一集',
+          fastQuery: true,
+          actionCd: 2000,
+          rules: [
+            {
+              key: 0,
+              swipeArg: {
+                start: {
+                  x: 'screenWidth/2',
+                  y: 'screenHeight * 0.7',
+                },
+                end: {
+                  x: 'screenWidth/2',
+                  y: 'screenHeight * 0.3',
+                },
+                duration: 200,
+              },
+              matches: '[text="上滑继续观看短剧"][visibleToUser=true]',
             },
           ],
         },
